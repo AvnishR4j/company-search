@@ -14,7 +14,7 @@ npm run build    # make the files to host, in dist/
 
 ## How it fits together
 
-`companies.csv` → `companies.ts` reads it → `search.ts` ranks matches (using `spelling.ts`) → `results.ts` draws them → `main.ts` connects it all to the search box and filters.
+`companies.csv` → `companies.ts` reads it → `search.ts` ranks matches (using `spelling.ts`) → `results.ts` draws them → `main.ts` connects it all to the search box and filters. `jump.ts` runs the arrows to the top and bottom of the page.
 
 There is no server: the list is small enough to load with the page.
 

@@ -4,6 +4,7 @@ import "@fontsource-variable/anek-latin";
 import "./style.css";
 import csv from "./companies.csv?raw";
 import { parseCompanies, type Company } from "./companies.ts";
+import { setUpJumps } from "./jump.ts";
 import { el, extendResults, renderResults } from "./results.ts";
 import { buildIndex, byName, isSearchable, MAX_QUERY, search, type Match, type SearchResult } from "./search.ts";
 
@@ -233,4 +234,5 @@ more.addEventListener("click", () => {
 });
 
 render();
+setUpJumps($("to-top"), $("to-bottom"));
 if (matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
