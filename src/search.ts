@@ -3,7 +3,7 @@
 //   typed text -> terms (cleaned, spelling fixed) -> score every company -> ranked matches
 
 import type { Company } from "./companies.ts";
-import { editDistance, misspellingDistance } from "./spelling.ts";
+import { editDistance, misspellingDistance, misspeltPartDistance } from "./spelling.ts";
 
 export const MAX_QUERY = 100;
 
@@ -121,10 +121,12 @@ function splitJoined(text: string, vocabulary: string[]): string[] | null {
   return null;
 }
 
-function findFixes(typed: string, words: string[]): Map<string, number> | null {
+function findFixes(
+  typed: string, words: string[], distanceTo = misspellingDistance,
+): Map<string, number> | null {
   const fixes = new Map<string, number>();
   for (const word of words) {
-    const distance = misspellingDistance(typed, word);
+    const distance = distanceTo(typed, word);
     if (distance !== null) fixes.set(word, distance);
   }
   return fixes.size ? fixes : null;
@@ -338,6 +340,12 @@ export function search(query: string, index: Index): SearchResult {
       // So before giving up, treat every word as a possible misspelling.
       terms = terms.map((t) =>
         t.kind === "word" && !t.fixes ? { ...t, fixes: findFixes(t.text, index.vocabulary) } : t);
+      matches = scoreAll();
+    }
+    if (!matches.length) {
+      // Last try: a short part of a name with a slip in it, like "glue" for Bluepeak.
+      terms = terms.map((t) => t.kind === "word" && !t.fixes
+        ? { ...t, fixes: findFixes(t.text, index.vocabulary, misspeltPartDistance) } : t);
       matches = scoreAll();
     }
     // "(India)" and "India" score the same, so let the exact punctuation decide.

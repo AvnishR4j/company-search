@@ -59,3 +59,18 @@ export function misspellingDistance(typed: string, word: string): number | null 
   compare(soundAlike(typed), soundAlike(word), 0.5);
   return options.length ? Math.min(...options) : null;
 }
+
+/**
+ * For a short piece of a name with one slip in it: "glue" for the start of Bluepeak,
+ * or "peek" for the end of it. So few letters fit many words, so this is only
+ * worth asking when nothing else matched.
+ */
+export function misspeltPartDistance(typed: string, word: string): number | null {
+  if (typed.length < 3) return null;
+  if (editDistance(typed, word).start <= 1) return 1.5;
+  if (typed.length < 4) return null;
+  for (let at = 1; at <= word.length - 3; at++) {
+    if (editDistance(typed, word.slice(at)).start <= 1) return 2;
+  }
+  return null;
+}

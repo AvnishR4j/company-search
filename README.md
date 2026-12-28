@@ -21,4 +21,4 @@ There is no server: the list is small enough to load with the page.
 2. Exact name, ignoring case, punctuation and endings such as "Pvt Ltd"
 3. Exact old name
 4. Part of a name, then part of an old name
-5. Corrected spelling, used only when a word as typed leads nowhere
+5. Corrected spelling, used only when a word as typed leads nowhere. A short part of a name counts too, so "glue" finds Bluepeak

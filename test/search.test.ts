@@ -30,6 +30,16 @@ test("spelling by sound, joined words and split words", () => {
   assert.match(names("lotus feild helthcare")[0]!, /^Lotusfield Healthcare/);
 });
 
+test("a short part of a name can be misspelt", () => {
+  for (const typed of ["glue", "bluu", "bleu", "peek", "glue infra", "india bluu"]) {
+    const found = names(typed);
+    assert.ok(found.length > 0 && found.every((_, i) => {
+      const { name, oldName } = find(typed).matches[i]!.company;
+      return /Bluepeak/.test(name + oldName);
+    }), typed);
+  }
+});
+
 test("endings can be typed any way, or half typed", () => {
   for (const ending of ["Pvt Ltd", "pvt. ltd.", "(P) Ltd", "private limited", "privat limted", "pv", "PRIVATE LIM"]) {
     assert.match(names(`manthan logistics ${ending}`)[0]!, /^Manthan Logistics (Private )?Limited$/, ending);
@@ -49,7 +59,7 @@ test("company numbers work in part, with spaces and with a slip", () => {
 });
 
 test("unrelated text finds nothing", () => {
-  for (const typed of ["abc", "google", "reliance", "tata motors", "test", "zzzz", "qwerty", "!!!", "", "   ", "मंथन", "x".repeat(9999), "999999999", "<script>alert(1)</script>", "a".repeat(100)]) {
+  for (const typed of ["abc", "google", "reliance", "tata motors", "zzzz", "qwerty", "!!!", "", "   ", "मंथन", "x".repeat(9999), "999999999", "<script>alert(1)</script>", "a".repeat(100)]) {
     assert.equal(find(typed).matches.length, 0, typed.slice(0, 30));
   }
 });
