@@ -324,3 +324,223 @@ Got it, I'll follow the form exactly. Here's where each field stands:
 **For the video**, they want to hear what you built, how one search goes from input to result, what you chose and rejected, how you steered the AI, and one real thing it got wrong and how you fixed it. Use your own words, with no script. A few points on paper are fine.
 
 Please don't press **Send my project** until all four are ready, because you can only send once.
+
+---
+
+## User, 28 Dec 2026, 21:39:26
+
+Hey, for this one, do we really not have any? We are sharing it like the format they gave?
+
+---
+
+## Claude, 28 Dec 2026, 21:39:45
+
+Half of it, yes. The **Markdown files will match their format**: one `.md` file per chat in `ai-chats`, unedited. I'm preparing those now.
+
+The **share link is the part we don't have**. I checked Claude's help pages:
+- A project like this one [can't be shared](https://code.claude.com/docs/en/claude-projects.md).
+- Single Claude Code sessions [can have a public link](https://code.claude.com/docs/en/share-sessions.md), but viewers must be signed in to claude.ai. FileSure wants links that open without signing in, and they test each one when you press Send.
+- Those links also show everything I read while working, including results from your Gmail, so I wouldn't share one for these chats.
+
+The `https://claude.ai/share/...` link in their form comes from a normal Claude.ai chat, and we didn't use one for this build.
+
+So the `ai-chats` folder link is the best thing we have for that field: `https://github.com/AvnishR4j/company-search/tree/main/ai-chats`. It'll work once I've added the files, but it isn't exactly what they asked for. **Please email FileSure to confirm they'll accept it** before you submit. The form says to reply to the project email with questions.
+
+---
+
+## Claude, 28 Dec 2026, 21:40:25
+
+Your three AI chats are exported as Markdown, copied word for word by a script. They include every message and checklist, but not the commands and code I ran in the background. Please read them through before they go public. I'll export them again at the end to include the latest messages.
+
+---
+
+## Claude, 28 Dec 2026, 21:40:28
+
+The repo is public and the chats can't be edited, so I need your OK before I add them.
+
+---
+
+## Claude (activity), 28 Dec 2026, 21:40:28
+
+Decision in FileSure - Project: Add these three chats, unedited, to your public GitHub repository? (Sent: Add them as they are)
+
+---
+
+## Claude, 28 Dec 2026, 21:41:41
+
+Your three AI chats are now public in the [ai-chats folder](https://github.com/AvnishR4j/company-search/tree/main/ai-chats), and they match the exports exactly. They stop at 9:38 pm today, so I'll add the newer messages at the end.
+
+**Needs you**
+1. **Email FileSure** to ask what to paste in the share link field.
+2. **Record your video** once you're happy with the page.
+3. **Tell me when everything is final**, before you press Send, so I can update the chats.
+
+---
+
+## User, 28 Dec 2026, 22:06:58
+
+Give me the public link for the product.
+
+---
+
+## Claude, 28 Dec 2026, 22:07:01
+
+Here it is: **https://company-search-jade.vercel.app**
+
+Anyone can open it without signing in. This is also the link for the "Live page" field on the form.
+
+---
+
+## User, 28 Dec 2026, 22:10:53
+
+Hey, I found one thing: there's a company named Blue, but when I wrote Glue, it is not able to find the related companies and all. So it's not meeting the requirements being given by them.
+
+*Attached: image.png*
+
+---
+
+## Claude (activity), 28 Dec 2026, 22:10:58
+
+Routed to a thread.
+
+---
+
+## Claude, 28 Dec 2026, 22:11:00
+
+Good catch, that's a real gap. The company is Bluepeak, so "glue" is only part of the name and is also misspelt. My earlier tests only covered typos in full company names.
+
+I'll fix it for every company, not just this one, then update the live page. It's also a genuine example for the "what the AI got wrong" part of your video: you found it by testing.
+
+---
+
+## User, 28 Dec 2026, 22:11:18
+
+And even if I misspell, like I wrote BLUU, then also it shows no company with that. It is not able to identify the nearby companies like Blue.
+
+---
+
+## Claude (activity), 28 Dec 2026, 22:11:21
+
+Routed to a thread.
+
+---
+
+## Claude, 28 Dec 2026, 22:11:22
+
+Yes, that looks like the same problem: a typo in only part of a name. I've added "bluu" to the fix, so both it and "glue" should bring up the Bluepeak companies. I'll tell you when it's live so you can try again.
+
+---
+
+## Claude, 28 Dec 2026, 22:14:13
+
+It's fixed and live. Both ["glue"](https://company-search-jade.vercel.app/?q=glue) and ["bluu"](https://company-search-jade.vercel.app/?q=bluu) now find all 25 companies with Bluepeak in their current or old name, and the page says it corrected the spelling. Refresh the page if you still see the old result.
+
+**What was wrong:** the search allowed almost no mistakes when only 3 or 4 letters were typed. It now allows one, when nothing else matches. I tested this with wrong letters at the start of every company name.
+
+**The trade-off:** a short word that isn't a company can now show near matches. For example, "test" brings up Westbrooke and Textiles companies.
+
+Please try a few more misspellings of your own, and send me anything that looks wrong.
+
+---
+
+## User, 28 Dec 2026, 22:14:36
+
+It's not just about this name, Blue. Just go through the entire name changes and verify if it works for each and all those things or not.
+
+---
+
+## Claude (activity), 28 Dec 2026, 22:14:41
+
+Routed to a thread.
+
+---
+
+## Claude, 28 Dec 2026, 22:14:42
+
+Agreed. I'll check every current and old name in the list, with wrong, missing, extra and swapped letters, on both full and partial names. I'll fix the gaps I find, then tell you how many searches passed and what still doesn't work.
+
+---
+
+## User, 28 Dec 2026, 22:15:06
+
+Just create the random mispronounced words or the misspelled words test cases, and I tried multiple times to verify if all satisfy the requirements or not.
+
+---
+
+## Claude (activity), 28 Dec 2026, 22:15:10
+
+Routed to a thread.
+
+---
+
+## Claude, 28 Dec 2026, 22:15:11
+
+Will do. I'll add random misspellings, including names spelt the way they sound, like "kaveria" for Kaveriya. I'll run several rounds with different words each time and check the results against FileSure's requirements.
+
+---
+
+## Claude, 28 Dec 2026, 22:23:20
+
+Misspellings now work for every current and old name, apart from very short or badly garbled searches. The check found more gaps like the ones you spotted, and the fixes are on the [live page](https://company-search-jade.vercel.app).
+
+| Check | Searches | Found the company |
+|---|---|---|
+| Every name, before the fixes | 129,074 | 111,804 (86.6%) |
+| Every name, after the fixes | 129,074 | 128,790 (99.8%) |
+| Random and sound-alike misspellings, 4 rounds | 36,000 | 36,000 (100%) |
+
+**What still misses**
+- **Very short searches:** nearly all of the 284 misses have just 2 to 4 letters of a word typed, with one wrong.
+- **Badly garbled names:** with about three mistakes in every word, it finds about 73%. Allowing more mistakes would bring in unrelated companies.
+
+Try `kaveria`, `kwillon`, `vestbruk` or `jldharatrading` yourself. If you're happy with the results, the page is ready for your video.
+
+---
+
+## User, 28 Dec 2026, 23:22:25
+
+Perfect. I tested it with other variations too. It is working perfectly. Now, do we meet all the requirements, and are we ready to submit it?
+
+---
+
+## Claude (activity), 28 Dec 2026, 23:22:33
+
+Routed to a thread.
+
+---
+
+## Claude, 28 Dec 2026, 23:22:36
+
+Not ready to submit yet. The page does what the brief asks, but two of the four things FileSure needs aren't finished.
+
+| Needed | Status |
+|---|---|
+| Live page | Ready: `https://company-search-jade.vercel.app` |
+| GitHub repo | Ready: `https://github.com/AvnishR4j/company-search` |
+| AI chats | Files are in the repo but need the newer messages. **The required share link isn't settled.** |
+| Video | **Not recorded yet, as far as I know** |
+
+**Needs you**
+1. **Share link:** have you emailed FileSure, and did they reply? If not, please send that tonight, because the deadline is Thursday 31 December, 11:59 pm.
+2. **Video:** about 5 minutes, with your screen, face and voice, and no script. "Glue" not finding Bluepeak is a good example of what the AI got wrong, because you found it and had it fixed.
+3. **Phone:** open the page on your own phone if you haven't, since they check that too.
+
+Meanwhile, I'm checking the live page and repo against the brief once more, including empty and very long searches, and updating the chat files. I'll tell you if anything falls short.
+
+---
+
+## User, 28 Dec 2026, 23:23:21
+
+I found one bug: when I click on "Show More 25," it loads the other 25, but it jumps to the top of the page or dashboard. Make it in such a way that when I press that button, it proceeds from there only, without jumping to the top.
+
+---
+
+## Claude (activity), 28 Dec 2026, 23:23:24
+
+Routed to a thread.
+
+---
+
+## Claude, 28 Dec 2026, 23:23:25
+
+Thanks for spotting that. I'll fix "Show more" so the next 25 appear below and you stay where you were on the page. I'll tell you when it's live.

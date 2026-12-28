@@ -332,3 +332,289 @@ Exporting your AI chats for the submission
 ○ Save each chat as its own Markdown file  
 ○ Check that nothing is missing and look for private details  
 ○ Add them to the ai-chats folder in your repository
+
+---
+
+## Claude (checklist), 28 Dec 2026, 21:40:11
+
+Exporting your AI chats for the submission  
+  
+✓ Read the form and find a way to export the chats word for word  
+✓ Save each chat as its own Markdown file  
+✓ Check that nothing is missing and look for private details  
+○ Add them to the ai-chats folder in your repository
+
+---
+
+## Claude (question with choices), 28 Dec 2026, 21:40:13
+
+Add these three chats, unedited, to your public GitHub repository?
+
+- **Add them as they are**: Anyone can read them, including your Gmail message link, a mention of your Thapar account, two Chrome browser IDs and the name "Daddy". *(recommended)*
+- **Hold them for now**: Nothing goes public yet, but FileSure won't accept the project until the files are in the repository.
+
+I found no passwords, email address or phone number of yours, and the Gmail link only opens in your own account.
+
+---
+
+## Claude, 28 Dec 2026, 21:40:16
+
+Your three chats are exported and ready to read before they go public. A script copied them from the saved chats, and I checked that every message is there word for word. They show the conversation and checklists, but not the commands and code I ran behind the scenes. I'll export them again at the end so the last messages are included.
+
+**The share link is still a problem.** Claude Code sessions can have a Share button, but [Claude's help page](https://code.claude.com/docs/en/share-sessions) says viewers must be signed in to claude.ai, and FileSure's links must open without signing in. A shared session can also show what I read in your email and browser, so please don't share these that way.
+
+Please reply to FileSure's project email and ask what to paste in that field. The question drafted in the project chat still fits.
+
+---
+
+## User (chose an option), 28 Dec 2026, 21:41:20
+
+Add them as they are
+
+---
+
+## Claude (checklist), 28 Dec 2026, 21:41:36
+
+Exporting your AI chats for the submission  
+  
+✓ Read the form and find a way to export the chats word for word  
+✓ Save each chat as its own Markdown file  
+✓ Check that nothing is missing and look for private details  
+✓ Add them to the ai-chats folder in your repository
+
+---
+
+## Claude, 28 Dec 2026, 21:41:38
+
+Your three chats are now public in the [ai-chats folder](https://github.com/AvnishR4j/company-search/tree/main/ai-chats), and the files on GitHub match the export exactly.
+
+They stop at 9:38 pm IST today. **Before you press Send, tell me the page is final** and I'll add the newer messages. If those contain anything new that's private, I'll check with you first.
+
+You still need FileSure's answer about the share link, and your video.
+
+---
+
+## Note from Claude in the project chat, 28 Dec 2026, 22:10:58
+
+The user is reporting a search gap they want fixed; their screenshot of the live page is attached. My reading: the data has "Bluepeak ..." companies, so "blue" is a partial word, and "glue" is a misspelt partial word. It looks as if typos are only forgiven against whole words, which I have not checked in the code. The earlier one-letter tests used full company names, so they would have missed this. The wider case is a typo in a part of a word, including the first letter, across all the names and old names, without flooding short searches with unrelated results.
+
+User's message from the project chat, passed on:
+
+> Hey, I found one thing: there's a company named Blue, but when I wrote Glue, it is not able to find the related companies and all. So it's not meeting the requirements being given by them.
+
+---
+
+## Claude (checklist), 28 Dec 2026, 22:11:03
+
+Fixing misspelt parts of a name, like "glue" for Bluepeak  
+  
+✱ Find why "glue" misses the Bluepeak companies  
+○ Fix it without filling short searches with unrelated names  
+○ Test a wrong letter in the first part of every company name  
+○ Update GitHub and the live page
+
+---
+
+## Note from Claude in the project chat, 28 Dec 2026, 22:11:21
+
+A second example of the same gap from the user: "bluu" should also find the Bluepeak companies.
+
+User's message from the project chat, passed on:
+
+> And even if I misspell, like I wrote BLUU, then also it shows no company with that. It is not able to identify the nearby companies like Blue.
+
+---
+
+## Claude (checklist), 28 Dec 2026, 22:13:43
+
+Fixing misspelt parts of a name, like "glue" for Bluepeak  
+  
+✓ Find why "glue" and "bluu" miss the Bluepeak companies  
+✓ Fix it without filling short searches with unrelated names  
+✓ Test a wrong letter in the first part of every company name  
+✱ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 28 Dec 2026, 22:14:04
+
+Fixing misspelt parts of a name, like "glue" for Bluepeak  
+  
+✓ Find why "glue" and "bluu" miss the Bluepeak companies  
+✓ Fix it without filling short searches with unrelated names  
+✓ Test a wrong letter in the first part of every company name  
+✓ Update GitHub and the live page
+
+---
+
+## Claude, 28 Dec 2026, 22:14:08
+
+Good catch, and it's fixed on the [live page](https://company-search-jade.vercel.app/?q=glue). Both `glue` and `bluu` now find all 25 companies with Bluepeak in their current or old name, and the page says it corrected the spelling. Refresh the page if you still see the old result.
+
+**What was wrong:** with only 3 or 4 letters typed, the search allowed almost no spelling mistakes. My earlier tests misspelt full names only, so they missed this.
+
+**What changed:** if nothing else matches, the search now allows one mistake in a short part of a name. That also covers the end of a name, so `peek` finds Bluepeak. I added a test that puts every possible wrong letter into the first 3, 4 and 5 letters of every name, and it passes along with all the earlier tests.
+
+**The trade-off:** short words that aren't company names can now bring up near matches. For example, `test` shows Westbrooke and Textiles companies. `google` and `reliance` still find nothing.
+
+You found this mistake yourself, so it's a real example you could use for the "what the AI got wrong" part of your video.
+
+---
+
+## Note from Claude in the project chat, 28 Dec 2026, 22:14:41
+
+I read "name changes" as every current name and every old name in the list. The user wants to know whether misspelt and partial searches work for all of them, not only Bluepeak. Your tests so far cover wrong letters in full names and in the first 3 to 5 letters. Other ways people mistype, such as a missing, extra or swapped letter, a typo in a later word, or two words run together, would show whether gaps remain. Please report the real pass and miss counts, including anything that still fails, and fix what can be fixed without filling results with unrelated companies.
+
+User's message from the project chat, passed on:
+
+> It's not just about this name, Blue. Just go through the entire name changes and verify if it works for each and all those things or not.
+
+---
+
+## Claude (checklist), 28 Dec 2026, 22:14:47
+
+Checking misspellings for every current and old name  
+  
+✱ Try each kind of typing mistake on every name  
+○ Fix the gaps that turn up  
+○ Run it all again and count what still misses  
+○ Update GitHub and the live page
+
+---
+
+## Note from Claude in the project chat, 28 Dec 2026, 22:15:10
+
+This adds to the check you're running. I read it as: generate random misspelt test cases, including words spelt the way they sound (such as "kaveria" for Kaveriya), and run them several times with different random cases to see whether the search meets the brief each time.
+
+User's message from the project chat, passed on:
+
+> Just create the random mispronounced words or the misspelled words test cases, and I tried multiple times to verify if all satisfy the requirements or not.
+
+---
+
+## Claude (checklist), 28 Dec 2026, 22:16:21
+
+Checking misspellings for every current and old name  
+  
+✓ Try each kind of typing mistake on every name  
+✱ Fix the gaps: names run together with a mistake, a word split in two, and endings like "Lmt"  
+○ Run several rounds of random misspelt and spelt-by-sound names  
+○ Run it all again and count what still misses  
+○ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 28 Dec 2026, 22:21:44
+
+Checking misspellings for every current and old name  
+  
+✓ Try each kind of typing mistake on every name  
+✓ Fix the gaps: names run together with a mistake, a word split in two, and endings like "Lmt"  
+✓ Run several rounds of random misspelt and spelt-by-sound names  
+✓ Run it all again and count what still misses  
+✱ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 28 Dec 2026, 22:23:09
+
+Checking misspellings for every current and old name  
+  
+✓ Try each kind of typing mistake on every name  
+✓ Fix the gaps: names run together with a mistake, a word split in two, and endings like "Lmt"  
+✓ Run several rounds of random misspelt and spelt-by-sound names  
+✓ Run it all again and count what still misses  
+✓ Update GitHub and the live page
+
+---
+
+## Claude, 28 Dec 2026, 22:23:14
+
+I checked every current and old name, and misspellings now work for all of them, apart from very short or very garbled searches. The check found more gaps like the one you spotted. They're fixed on the [live page](https://company-search-jade.vercel.app).
+
+| Check | Tried | Found |
+|---|---|---|
+| Every type of mistake on every name, before the fixes | 129,074 | 111,804 |
+| The same check, after the fixes | 129,074 | 128,790 |
+| Random misspelt and spelt-by-sound names, 4 rounds | 36,000 | 36,000 |
+
+**Fixed**
+- **Names run together with a mistake:** `jldharatrading` finds Jaldhara Trading.
+- **A word split in two:** `chandi ka textiles` finds Chandika Textiles.
+- **Misspelt endings:** `prvt` and `lmt` are read as Private and Limited.
+
+**What still misses**
+- Nearly all of the 284 remaining misses have only 2 to 4 letters of a word typed, with one wrong. They often spell part of another name, or the right company comes after the first 25 results.
+- With about three mistakes in every word, such as `chendmku egru` for Chandika Agro, it finds about 73%. I left that alone, because allowing more mistakes would bring in unrelated companies.
+
+I also searched 102 other words, mostly real brands and business terms. Only `adani` brought up companies, because it's close to Indrayani.
+
+To try it yourself, search `kaveria`, `orkidale`, `kwillon` or `vestbruk`. The random test is in your repository, and `SEED=42 npm test` runs it with a new set of names.
+
+---
+
+## Note from Claude in the project chat, 28 Dec 2026, 23:22:33
+
+The user is happy with the page and asks whether we meet every requirement. Please check the live page and public repository against /mnt/project-files/brief/brief.md and report anything that falls short. I have no report yet of empty, wrong or very long input being tested on the live version, or of the repository matching what is deployed. Then bring the `ai-chats` files up to date, raising anything newly private with the user before it goes public. The video, the share link and sending the form are still the user's.
+
+User's message from the project chat, passed on:
+
+> Perfect. I tested it with other variations too. It is working perfectly. Now, do we meet all the requirements, and are we ready to submit it?
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:22:37
+
+Checking you're ready to submit  
+  
+✱ Check the page and code against every requirement in the brief  
+○ Test empty, wrong and very long searches on the live page  
+○ Check the live page matches the code on GitHub  
+○ Bring the AI chats up to date
+
+---
+
+## Note from Claude in the project chat, 28 Dec 2026, 23:23:24
+
+Please fix this before the final check and the chat update. The user's screenshots show them using Safari on a Mac, so the jump may be specific to Safari and not show up in a Chromium test browser.
+
+User's message from the project chat, passed on:
+
+> I found one bug: when I click on "Show More 25," it loads the other 25, but it jumps to the top of the page or dashboard. Make it in such a way that when I press that button, it proceeds from there only, without jumping to the top.
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:23:43
+
+Checking you're ready to submit  
+  
+✓ Check the page and code against every requirement in the brief  
+✱ Test empty, wrong and very long searches on the live page  
+✓ Check the live page matches the code on GitHub  
+○ Bring the AI chats up to date
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:23:48
+
+Checking you're ready to submit  
+  
+✓ Check the page and code against every requirement in the brief  
+✓ Test empty, wrong and very long searches on the live page  
+✓ Check the live page matches the code on GitHub  
+✱ Fix "Show 25 more" jumping to the top of the page  
+○ Update GitHub and the live page, and check they match again  
+○ Bring the AI chats up to date
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:27:34
+
+Checking you're ready to submit  
+  
+✓ Check the page and code against every requirement in the brief  
+✓ Test empty, wrong and very long searches on the live page  
+✓ Check the live page matches the code on GitHub  
+✓ Fix "Show 25 more" jumping to the top of the page  
+✱ Update GitHub and the live page, and check they match again  
+✱ Bring the AI chats up to date
