@@ -2,6 +2,8 @@
 
 A search page over 600 made-up companies. It finds a company from part of its name, an old name or its number, even when misspelt.
 
+Live page: https://company-search-jade.vercel.app
+
 ```
 npm install
 npm run dev      # open the page locally

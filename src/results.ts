@@ -94,3 +94,15 @@ export function renderResults(matches: Match[], sharing: (company: Company) => n
     return total > 1 ? twins(group, total) : single(group[0]!);
   });
 }
+
+/**
+ * Adds more results below the ones already on the page. Rows that stay the same are left alone:
+ * rebuilding them makes Safari lose its place and jump to the top.
+ */
+export function extendResults(list: HTMLElement, items: HTMLElement[]): void {
+  items.forEach((item, i) => {
+    const current = list.children[i];
+    if (!current) list.append(item);
+    else if (!current.isEqualNode(item)) current.replaceWith(item); // a shared name gained a company
+  });
+}

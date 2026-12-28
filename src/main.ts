@@ -4,7 +4,7 @@ import "@fontsource-variable/anek-latin";
 import "./style.css";
 import csv from "./companies.csv?raw";
 import { parseCompanies, type Company } from "./companies.ts";
-import { el, renderResults } from "./results.ts";
+import { el, extendResults, renderResults } from "./results.ts";
 import { buildIndex, byName, isSearchable, MAX_QUERY, search, type Match, type SearchResult } from "./search.ts";
 
 const PAGE_SIZE = 25;
@@ -143,7 +143,8 @@ function noteText(query: string, { corrections }: SearchResult): string {
   return notes.join(" ");
 }
 
-function render(): void {
+/** `adding` keeps the companies already listed and puts the next ones below them. */
+function render(adding = false): void {
   const query = input.value.trim();
   const result = query ? search(query, index) : everything;
 
@@ -165,7 +166,9 @@ function render(): void {
       : "No company fits these filters";
   $("note").textContent = matches.length ? noteText(query, result) : "";
 
-  $("results").replaceChildren(...renderResults(page, (c: Company) => nameCounts.get(c.name)!));
+  const items = renderResults(page, (c: Company) => nameCounts.get(c.name)!);
+  if (adding) extendResults($("results"), items);
+  else $("results").replaceChildren(...items);
   $("results").hidden = matches.length === 0;
   $("chips").replaceChildren(...chips(matches.length > 0));
   const active = chosenStates.size + chosenStatuses.size;
@@ -217,13 +220,16 @@ $("form").addEventListener("submit", (event) => {
   input.blur(); // results are already showing; this closes a phone's keyboard
 });
 more.addEventListener("click", () => {
+  const place = scrollY;
+  $("results").querySelector("[tabindex]")?.removeAttribute("tabindex"); // from the last time
   const firstNew = visible;
   visible += PAGE_SIZE;
-  render();
+  render(true);
   // Keep keyboard and screen reader users where the new companies begin.
   const row = document.querySelectorAll<HTMLElement>(".company")[firstNew];
   row?.setAttribute("tabindex", "-1");
   row?.focus({ preventScroll: true });
+  if (scrollY !== place) scrollTo(0, place);
 });
 
 render();
