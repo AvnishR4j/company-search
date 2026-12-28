@@ -390,6 +390,7 @@ export function search(query: string, index: Index): SearchResult {
     const shown = new Set(matches.flatMap(({ company }) =>
       toWords(`${company.name} ${company.oldName}`).map((w) => w.text)));
     corrections = terms.flatMap(({ text: typed, fixes }) => {
+      if (fixes?.has(typed)) return []; // spelt right all along
       const used = [...(fixes ?? [])].sort((a, b) => a[1] - b[1]).map(([w]) => w).filter((w) => shown.has(w));
       return used.length ? [{ typed, used }] : [];
     });

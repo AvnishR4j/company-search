@@ -42,6 +42,11 @@ test("a short part of a name can be misspelt", () => {
   }
 });
 
+test("only words that were misspelt are reported as corrected", () => {
+  assert.deepEqual(find("glue infra").corrections, [{ typed: "glue", used: ["bluepeak"] }]);
+  assert.deepEqual(find("chandi ka textiles").corrections, []);
+});
+
 test("endings can be typed any way, or half typed", () => {
   for (const ending of ["Pvt Ltd", "pvt. ltd.", "Prvt Lmt", "(P) Ltd", "private limited", "privat limted", "pv", "PRIVATE LIM"]) {
     assert.match(names(`manthan logistics ${ending}`)[0]!, /^Manthan Logistics (Private )?Limited$/, ending);
