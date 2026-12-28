@@ -7,8 +7,8 @@ function soundAlike(word: string): string {
     .replace(/ck|c|q/g, "k")
     .replace(/w/g, "v")
     .replace(/z/g, "s")
-    .replace(/ee|y/g, "i")
-    .replace(/oo/g, "u")
+    .replace(/ee|ea|y/g, "i")
+    .replace(/oo|ou/g, "u")
     .replace(/([bdgjkt])h/g, "$1")
     .replace(/(.)\1+/g, "$1");
 }

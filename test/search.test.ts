@@ -27,6 +27,8 @@ test("spelling by sound, joined words and split words", () => {
   assert.match(names("zefirus")[0]!, /^Zephyrus/);
   assert.match(names("bluepeakinfra")[0]!, /^Bluepeak Infra/);
   assert.match(names("blu peek infra")[0]!, /^Bluepeak Infra/);
+  assert.match(names("chandi ka textiles")[0]!, /^Chandika Textiles/);
+  assert.match(names("jldharatrading")[0]!, /^Jaldhara Trading/);
   assert.match(names("lotus feild helthcare")[0]!, /^Lotusfield Healthcare/);
 });
 
@@ -41,7 +43,7 @@ test("a short part of a name can be misspelt", () => {
 });
 
 test("endings can be typed any way, or half typed", () => {
-  for (const ending of ["Pvt Ltd", "pvt. ltd.", "(P) Ltd", "private limited", "privat limted", "pv", "PRIVATE LIM"]) {
+  for (const ending of ["Pvt Ltd", "pvt. ltd.", "Prvt Lmt", "(P) Ltd", "private limited", "privat limted", "pv", "PRIVATE LIM"]) {
     assert.match(names(`manthan logistics ${ending}`)[0]!, /^Manthan Logistics (Private )?Limited$/, ending);
   }
 });

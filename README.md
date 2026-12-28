@@ -6,6 +6,7 @@ A search page over 600 made-up companies. It finds a company from part of its na
 npm install
 npm run dev      # open the page locally
 npm test         # check the search
+SEED=42 npm test # the same, with a new set of random misspellings
 npm run build    # make the files to host, in dist/
 ```
 

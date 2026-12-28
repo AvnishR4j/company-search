@@ -58,7 +58,8 @@ interface Term {
 // ---------- Cleaning text ----------
 
 const SAME_AS: Record<string, string> = {
-  pvt: "private", pvtltd: "private limited", ltd: "limited", co: "company",
+  pvt: "private", prvt: "private", pvtltd: "private limited",
+  ltd: "limited", lmt: "limited", lmtd: "limited", co: "company",
 };
 const FILLER = [
   "private", "limited", "india", "company", "llp", "opc", "public", "corporation", "inc", "the", "and",
@@ -310,6 +311,58 @@ function suggestNames(terms: Term[], index: Index): string[] {
   return [...best].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([n]) => n);
 }
 
+// ---------- Searching by name ----------
+
+/**
+ * The same text with its spaces moved, for names split or run together by mistake:
+ * "chandi ka" -> "chandika", "jldharatrading" -> "jldhara trading". Most believable first.
+ */
+function respace(query: string, vocabulary: string[]): string[] {
+  const typed = toWords(query).map((w) => w.text);
+  const closest = (text: string) => Math.min(...(findFixes(text, vocabulary)?.values() ?? [Infinity]));
+  const options: { words: string[]; distance: number }[] = [];
+  typed.forEach((word, i) => {
+    const next = typed[i + 1];
+    if (next && !FILLER.includes(next)) {
+      options.push({ words: typed.toSpliced(i, 2, word + next), distance: closest(word + next) });
+    }
+    for (let at = 3; at <= word.length - 3; at++) {
+      const parts = [word.slice(0, at), word.slice(at)];
+      const distance = closest(parts[0]!) + closest(parts[1]!);
+      options.push({ words: typed.toSpliced(i, 1, ...parts), distance });
+    }
+  });
+  return options.filter((o) => o.distance <= 2.5).sort((a, b) => a.distance - b.distance)
+    .slice(0, 8).map((o) => o.words.join(" "));
+}
+
+/** Tries the plainest reading of the text first, and a looser one only while nothing matches. */
+function findByName(text: string, index: Index): { terms: Term[]; matches: Match[] } {
+  const score = (terms: Term[]) => ({
+    terms,
+    matches: terms.length ? index.entries.flatMap((entry) => scoreEntry(terms, entry) ?? []) : [],
+  });
+  const refix = (terms: Term[], distanceTo = misspellingDistance) => score(terms.map((t) =>
+    t.kind === "word" && !t.fixes ? { ...t, fixes: findFixes(t.text, index.vocabulary, distanceTo) } : t));
+
+  const plain = score(toTerms(text, index.vocabulary));
+  if (plain.matches.length) return plain;
+
+  // A slip can still look like a real word: "Quillon Aro" (Agro) also fits "Aarohan".
+  // So before giving up, treat every word as a possible misspelling.
+  const misspelt = refix(plain.terms);
+  if (misspelt.matches.length) return misspelt;
+
+  for (const option of respace(text, index.vocabulary)) {
+    const respaced = refix(toTerms(option, index.vocabulary));
+    if (respaced.matches.length) return respaced;
+  }
+
+  // Last try: a short part of a name with a slip in it, like "glue" for Bluepeak.
+  const part = refix(misspelt.terms, misspeltPartDistance);
+  return part.matches.length ? part : misspelt;
+}
+
 // ---------- Entry point ----------
 
 export function byName(a: Company, b: Company): number {
@@ -331,23 +384,7 @@ export function search(query: string, index: Index): SearchResult {
   if (matches.length && !number.exact) {
     corrections = [{ typed: text, used: matches.map((m) => m.company.number) }];
   } else if (!matches.length) {
-    terms = toTerms(text, index.vocabulary);
-    const scoreAll = () =>
-      terms.length ? index.entries.flatMap((entry) => scoreEntry(terms, entry) ?? []) : [];
-    matches = scoreAll();
-    if (!matches.length) {
-      // A slip can still look like a real word: "Quillon Aro" (Agro) also fits "Aarohan".
-      // So before giving up, treat every word as a possible misspelling.
-      terms = terms.map((t) =>
-        t.kind === "word" && !t.fixes ? { ...t, fixes: findFixes(t.text, index.vocabulary) } : t);
-      matches = scoreAll();
-    }
-    if (!matches.length) {
-      // Last try: a short part of a name with a slip in it, like "glue" for Bluepeak.
-      terms = terms.map((t) => t.kind === "word" && !t.fixes
-        ? { ...t, fixes: findFixes(t.text, index.vocabulary, misspeltPartDistance) } : t);
-      matches = scoreAll();
-    }
+    ({ terms, matches } = findByName(text, index));
     // "(India)" and "India" score the same, so let the exact punctuation decide.
     for (const m of matches) if (m.company.name.toLowerCase() === text.toLowerCase()) m.score += 1;
     const shown = new Set(matches.flatMap(({ company }) =>
