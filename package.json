@@ -1,0 +1,17 @@
+{
+  "name": "company-search",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build --base=./"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

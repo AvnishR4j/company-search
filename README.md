@@ -1,0 +1,24 @@
+# Company search
+
+A search page over 600 made-up companies. It finds a company from part of its name, an old name or its number, even when misspelt.
+
+```
+npm install
+npm run dev      # open the page locally
+npm test         # check the search
+npm run build    # make the files to host, in dist/
+```
+
+## How it fits together
+
+`companies.csv` → `companies.ts` reads it → `search.ts` ranks matches (using `spelling.ts`) → `results.ts` draws them → `main.ts` connects it all to the search box and filters.
+
+There is no server: the list is small enough to load with the page.
+
+## Order of results
+
+1. Company number
+2. Exact name, ignoring case, punctuation and endings such as "Pvt Ltd"
+3. Exact old name
+4. Part of a name, then part of an old name
+5. Corrected spelling, used only when a word as typed leads nowhere
