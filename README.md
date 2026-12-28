@@ -25,3 +25,4 @@ There is no server: the list is small enough to load with the page.
 3. Exact old name
 4. Part of a name, then part of an old name
 5. Corrected spelling, used only when a word as typed leads nowhere. A short part of a name counts too, so "glue" finds Bluepeak
+6. A state or status typed with the name, such as "manthan kerala", used only when nothing else fits

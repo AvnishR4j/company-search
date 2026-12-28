@@ -77,7 +77,8 @@ h2:focus { outline: none; }
 h3 { font-size: 20px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .facts { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 5px; color: #4a4055; }
 .facts, .compare { font-variant-numeric: tabular-nums lining-nums; }
-.date, .number, .capital { white-space: nowrap; }
+.date, .capital { white-space: nowrap; }
+.number { overflow-wrap: anywhere; }
 .old { margin-top: 2px; color: var(--soft); }
 .shared { color: var(--violet); font-weight: 500; }
 .compare { margin-top: 10px; }

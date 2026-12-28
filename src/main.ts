@@ -29,6 +29,7 @@ const chosenStatuses = new Set<string>();
 const everything: SearchResult = {
   matches: companies.map((company) => ({ company, score: 0, marks: { name: [], oldName: [], number: [] } })),
   corrections: [],
+  within: [],
   suggestions: [],
 };
 
@@ -120,7 +121,7 @@ function emptyMessage(query: string, result: SearchResult): HTMLElement[] {
   }
   const tips = el("ul", "tips",
     el("li", "", "Try just one word of the name, the one you’re surest of."),
-    el("li", "", "Leave out places, people and products. Only names and company numbers are searched."),
+    el("li", "", "Leave out people and products. Only company names, numbers and states are searched."),
     el("li", "", "If you have the company number, its last six digits are enough."),
   );
   if (!result.suggestions.length) return [tips];
@@ -131,16 +132,17 @@ function emptyMessage(query: string, result: SearchResult): HTMLElement[] {
   ];
 }
 
-function noteText(query: string, { corrections }: SearchResult): string {
+function noteText(query: string, { corrections, within, matches }: SearchResult): string {
   const notes: string[] = [];
   if (query.length > MAX_QUERY) notes.push(`Only the first ${MAX_QUERY} characters were searched.`);
   if (corrections.some(({ typed }) => /\d/.test(typed))) {
-    notes.push("No company has exactly this number. This is the closest.");
+    notes.push(`No company has exactly this number. ${matches.length === 1 ? "This is" : "These are"} the closest.`);
   } else if (corrections.length) {
     const fixes = corrections.map(({ typed, used }) =>
       `“${shorten(typed)}” to ${used.slice(0, 3).map(capitalise).join(" or ")}`);
     notes.push(`Spelling corrected: ${fixes.join(", ")}.`);
   }
+  if (within.length) notes.push(`Only showing: ${within.join(", ")}.`);
   return notes.join(" ");
 }
 
@@ -183,24 +185,31 @@ function render(adding = false): void {
   $("clear").hidden = input.value === "";
 }
 
+let addressTimer = 0;
+
 /** Keeps the search in the address, so a result can be bookmarked or sent to someone. */
 function saveToAddress(): void {
   const params = new URLSearchParams();
   if (input.value.trim()) params.set("q", input.value.trim().slice(0, MAX_QUERY));
   for (const state of chosenStates) params.append("state", state);
   for (const status of chosenStatuses) params.append("status", status);
+  clearTimeout(addressTimer);
   try {
     history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
   } catch {
-    // Some embedded previews and rapid typing in Safari refuse this. Searching still works.
+    // Safari allows only so many changes in a few seconds, so try again a little later.
+    addressTimer = window.setTimeout(saveToAddress, 2000);
   }
 }
 
 function update(): void {
   visible = PAGE_SIZE;
   render();
-  saveToAddress();
+  clearTimeout(addressTimer);
+  addressTimer = window.setTimeout(saveToAddress, 200); // once typing pauses
 }
+
+window.addEventListener("pagehide", saveToAddress);
 
 const params = new URLSearchParams(location.search);
 input.value = params.get("q") ?? "";

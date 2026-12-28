@@ -20,6 +20,8 @@ export interface SearchResult {
   matches: Match[];
   /** Words that no company uses, with the real words searched instead. */
   corrections: { typed: string; used: string[] }[];
+  /** States and statuses typed along with the name, such as "Kerala". */
+  within: string[];
   /** Names worth offering when nothing matched. */
   suggestions: string[];
 }
@@ -57,10 +59,10 @@ interface Term {
 
 // ---------- Cleaning text ----------
 
-const SAME_AS: Record<string, string> = {
+const SAME_AS = new Map(Object.entries({
   pvt: "private", prvt: "private", pvtltd: "private limited",
   ltd: "limited", lmt: "limited", lmtd: "limited", co: "company",
-};
+}));
 const FILLER = [
   "private", "limited", "india", "company", "llp", "opc", "public", "corporation", "inc", "the", "and",
 ];
@@ -73,10 +75,22 @@ function toWords(text: string): Word[] {
     return base.length === ch.length ? base : ch;
   }).join("");
   return [...plain.matchAll(/[a-z0-9]+/g)].map((m) => ({
-    text: SAME_AS[m[0]] ?? m[0],
+    text: SAME_AS.get(m[0]) ?? m[0],
     start: m.index,
     end: m.index + m[0].length,
   }));
+}
+
+/** Removes what comes along when text is pasted, and labels written in front of a name or number. */
+function tidy(query: string): string {
+  return query
+    .replace(/%20|&nbsp;/gi, " ") // spaces copied from a link or a web page's code
+    .normalize("NFKD") // full-width letters to plain ones, accents to separate marks
+    .replace(/[\u0300-\u036f\u00ad\u200b-\u200f\u2060\ufeff]/g, "") // those marks, and invisible characters
+    .replace(/\b(?:[a-z]\.){2,}/gi, (initials) => `${initials.replaceAll(".", "")} `) // "P.V.T."
+    .replace(/^\W*(?:m\s*\/\s*s|messrs)\b/i, "")
+    .replace(/^\W*(?:cin|company|reg|registration|no|number|\W)+\b(?=\W*[a-z]?\d)/i, "")
+    .trim();
 }
 
 function toField(text: string): Field {
@@ -155,7 +169,7 @@ function toTerms(query: string, vocabulary: string[]): Term[] {
 
     const parts = splitJoined(text, vocabulary);
     if (parts && parts.length > 1) {
-      queue.unshift(...parts.map((p) => SAME_AS[p] ?? p));
+      queue.unshift(...parts.map((p) => SAME_AS.get(p) ?? p));
       continue;
     }
 
@@ -262,28 +276,41 @@ function scoreEntry(terms: Term[], entry: Entry): Match | null {
   return { company, score: Math.max(name?.score ?? 0, (old?.score ?? 0) - 50), marks };
 }
 
-/** The whole query read as a company number, allowing spaces, dashes and up to two slips. */
+/** O and 0, or I and 1, are easily mistaken for each other. */
+function lookAlike(number: string): string {
+  return number.replace(/O/g, "0").replace(/[IL]/g, "1");
+}
+
+/** How far the typed text is from the number, or from its beginning or end if only part was typed. */
+function numberDistance(typed: string, number: string): number | null {
+  const ends = [number, number.slice(0, typed.length), number.slice(-typed.length)];
+  const distance = Math.min(...ends.map((part) => editDistance(typed, part).whole));
+  return distance <= (typed.length >= 15 ? 2 : 1) ? distance : null;
+}
+
+/** The whole query read as a company number, allowing spaces, dashes and a slip or two. */
 function matchNumber(query: string, index: Index): { matches: Match[]; exact: boolean } {
   const typed = query.toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!/\d/.test(typed)) return { matches: [], exact: true };
   const matches: Match[] = [];
-  const close: Match[] = [];
+  const close: { match: Match; distance: number }[] = [];
   for (const { company } of index.entries) {
     const at = company.number.indexOf(typed);
     if (at >= 0) {
       const atAnEdge = at === 0 || at + typed.length === company.number.length;
       const score = typed === company.number ? 1000 : atAnEdge ? 950 : 900;
       matches.push({ company, score, marks: { name: [], oldName: [], number: [[at, at + typed.length]] } });
-    } else if (typed.length >= 15 && typed.length <= 25) {
-      const { whole, start } = editDistance(typed, company.number);
-      const distance = Math.min(whole, start);
-      if (distance <= 2) {
-        const all: Range = [0, company.number.length];
-        close.push({ company, score: 400 - distance, marks: { name: [], oldName: [], number: [all] } });
+    } else if (typed.length >= 6 && typed.length <= 25) {
+      const distance = numberDistance(lookAlike(typed), lookAlike(company.number));
+      const all: Range = [0, company.number.length];
+      if (distance !== null) {
+        close.push({ distance, match: { company, score: 400, marks: { name: [], oldName: [], number: [all] } } });
       }
     }
   }
-  return matches.length ? { matches, exact: true } : { matches: close, exact: false };
+  if (matches.length) return { matches, exact: true };
+  const nearest = Math.min(...close.map((c) => c.distance));
+  return { matches: close.filter((c) => c.distance === nearest).map((c) => c.match), exact: false };
 }
 
 // ---------- Suggestions when nothing matches ----------
@@ -363,6 +390,42 @@ function findByName(text: string, index: Index): { terms: Term[]; matches: Match
   return part.matches.length ? part : misspelt;
 }
 
+/** Finds a state or status among the typed words, allowing a slip, and says where it is. */
+function findPlace(typed: string[], values: Set<string>): { value: string; at: number; length: number } | null {
+  const allowed = (word: string) => (word.length >= 8 ? 2 : word.length >= 5 ? 1 : 0);
+  let best: { value: string; at: number; length: number; distance: number } | null = null;
+  for (const value of values) {
+    const words = value.toLowerCase().split(" ");
+    for (let at = 0; at + words.length <= typed.length; at++) {
+      const distances = words.map((word, i) =>
+        word === "strike" && typed[at + i] === "struck" ? 0 : editDistance(typed[at + i]!, word).whole);
+      if (distances.some((d, i) => d > allowed(words[i]!))) continue;
+      const distance = distances.reduce((a, b) => a + b);
+      if (!best || distance < best.distance) best = { value, at, length: words.length, distance };
+    }
+  }
+  return best;
+}
+
+/** Reads "manthan kerala" as the name "manthan" among companies in Kerala. */
+function findWithin(text: string, index: Index): { terms: Term[]; matches: Match[]; within: string[] } | null {
+  const words = toWords(text).map((w) => w.text);
+  let entries = index.entries;
+  const within: string[] = [];
+  for (const field of ["state", "status"] as const) {
+    const place = findPlace(words, new Set(index.entries.map((e) => e.company[field])));
+    if (!place) continue;
+    within.push(place.value);
+    words.splice(place.at, place.length);
+    if (words[place.at - 1] === "in") words.splice(place.at - 1, 1);
+    entries = entries.filter((e) => e.company[field] === place.value);
+  }
+  if (!within.length) return null;
+  if (words.length) return { ...findByName(words.join(" "), { ...index, entries }), within };
+  const marks = { name: [], oldName: [], number: [] };
+  return { terms: [], matches: entries.map(({ company }) => ({ company, score: 0, marks })), within };
+}
+
 // ---------- Entry point ----------
 
 export function byName(a: Company, b: Company): number {
@@ -371,20 +434,23 @@ export function byName(a: Company, b: Company): number {
 
 /** True when the text holds something we can search for. */
 export function isSearchable(query: string): boolean {
-  return toWords(query).length > 0;
+  return toWords(tidy(query)).length > 0;
 }
 
 export function search(query: string, index: Index): SearchResult {
-  const text = query.trim().slice(0, MAX_QUERY);
+  const text = tidy(query.trim().slice(0, MAX_QUERY));
   const number = matchNumber(text, index);
   let matches = number.matches;
   let corrections: SearchResult["corrections"] = [];
   let terms: Term[] = [];
+  let within: string[] = [];
 
   if (matches.length && !number.exact) {
     corrections = [{ typed: text, used: matches.map((m) => m.company.number) }];
   } else if (!matches.length) {
     ({ terms, matches } = findByName(text, index));
+    const narrowed = matches.length ? null : findWithin(text, index);
+    if (narrowed?.matches.length) ({ terms, matches, within } = narrowed);
     // "(India)" and "India" score the same, so let the exact punctuation decide.
     for (const m of matches) if (m.company.name.toLowerCase() === text.toLowerCase()) m.score += 1;
     const shown = new Set(matches.flatMap(({ company }) =>
@@ -397,5 +463,5 @@ export function search(query: string, index: Index): SearchResult {
   }
 
   matches.sort((a, b) => b.score - a.score || byName(a.company, b.company));
-  return { matches, corrections, suggestions: matches.length ? [] : suggestNames(terms, index) };
+  return { matches, corrections, within, suggestions: matches.length ? [] : suggestNames(terms, index) };
 }
