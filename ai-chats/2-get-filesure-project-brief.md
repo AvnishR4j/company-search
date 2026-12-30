@@ -139,3 +139,32 @@ The chats must be complete and unedited, with your own messages shown in full. D
 **What they don't explain:** if you build only in Claude Code, the form still asks for a share link, and they don't say what to paste there. They also don't say whether a link to your `ai-chats` folder would count.
 
 I suggest doing your planning in a normal Claude.ai chat, which gives you a real share link, and exporting the Claude Code history as well. To be certain, reply to the project email and ask them.
+
+---
+
+## Note from Claude in the project chat, 30 Dec 2026, 14:36:52
+
+Please re-read the live pages https://careers.filesure.in/project and /project/send (read only, submit nothing; the session was in the user's Chrome). Report the exact wording on the AI chats field and the ai-chats folder, and on links opening without sign-in. Say whether a public GitHub link to the ai-chats folder would satisfy the field, or whether the page only accepts chat share links, and whether the field validates the kind of URL (check without sending).
+
+User's message from the project chat, passed on:
+
+> Yeah actually, I think we were wrong about the thing: they need a link which they can access without signing, right? I think, as the file share, they want the full chats unedited and in the AI chat folder. Just cross-verify this thing.
+
+---
+
+## Claude, 30 Dec 2026, 14:37:40
+
+You're mostly right. The full, unedited chats in the `ai-chats` folder are the essential part, and every link you submit must open without signing in. I reread both pages today and submitted nothing.
+
+**What the pages ask for**
+- **Claude Code, Cursor or another editor:** export the chat history into `ai-chats`. The [project page](https://careers.filesure.in/project) doesn't ask for share links here.
+- **Claude.ai or ChatGPT chats:** they want both the share link and the Markdown file in `ai-chats`.
+- **Why the folder matters most:** the [form](https://careers.filesure.in/project/send) says "We don't accept a project without it", because share links don't always open for them.
+
+**What to put in the "Your AI chats" field**
+It can't be left empty. My earlier reply left open whether a link to your `ai-chats` folder would work. The form's own check accepts any `https://` link, not just Claude or ChatGPT ones, so the folder link passes that check. It would look like `https://github.com/<you>/<repo>/tree/main/ai-chats`, and the repository must be public so it opens without sign-in.
+
+**What I couldn't verify**
+They test the links again when you press Send, and I can't see that check without submitting. The page says it tells you which link to fix, so a rejected link should be fixable.
+
+**My suggestion:** paste the `ai-chats` folder link, plus a share link for any Claude.ai or ChatGPT chat you used for this task. Before sending, open every link in an incognito window. The deadline is tomorrow, 31 December, at 11:59 pm India time.

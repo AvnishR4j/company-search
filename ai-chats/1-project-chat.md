@@ -544,3 +544,339 @@ Routed to a thread.
 ## Claude, 28 Dec 2026, 23:23:25
 
 Thanks for spotting that. I'll fix "Show more" so the next 25 appear below and you stay where you were on the page. I'll tell you when it's live.
+
+---
+
+## Claude, 28 Dec 2026, 23:28:24
+
+"Show more" is fixed on the [live page](https://company-search-jade.vercel.app): the next 25 appear below and you stay where you were. I reproduced the jump in a test browser with Safari's engine, and it's gone there now. Please refresh and try it once in your own Safari.
+
+The final check also passed. The page meets every point in the brief, including empty, wrong and very long searches, and the public code matches the live page. The chat files are up to date to 11:27 pm.
+
+**Needs you before you can submit**
+1. **Share link:** reply to FileSure's project email and ask what to paste. The form won't go through without a link.
+2. **Phone:** open the page on your real phone, since I could only test phone size in a browser.
+3. **Video:** record it once the phone check looks good.
+4. **Before you press Send:** tell me, and I'll add the last messages to the chat files.
+
+---
+
+## User, 28 Dec 2026, 23:29:48
+
+Like the GPT or something, when we scroll up, we see a downward arrow, by clicking on which we can directly jump to the bottom of the page. Or even if we are at the bottom, we can jump directly to the top. I need you to introduce this feature too into this to make it more user-friendly.
+
+---
+
+## Claude (activity), 28 Dec 2026, 23:29:51
+
+Routed to a thread.
+
+---
+
+## Claude, 28 Dec 2026, 23:29:51
+
+Good idea. I'll add a floating arrow button that jumps to the bottom of the page, or back to the top when you're at the bottom. I'll tell you when it's live, so hold off on recording the video until then.
+
+---
+
+## Claude, 28 Dec 2026, 23:32:30
+
+The jump arrows are live in the bottom right corner of the [page](https://company-search-jade.vercel.app). Refresh to see them.
+
+- **At the top:** a down arrow takes you to the bottom.
+- **At the bottom:** an up arrow takes you back to the top.
+- **In between:** both show.
+
+"Bottom" means the end of the companies loaded so far, where the "Show more" button is. The arrows hide when the results fit on one screen. They worked at phone and laptop sizes in test browsers.
+
+If you're happy with it, the page is ready for your phone check and then your video. The share link question for FileSure is still open too.
+
+---
+
+## User, 29 Dec 2026, 00:30:40
+
+Okay, now just test this application or the product with all the possible fields or the inputs which may result in the wrong output or which may violate the requirements which have been asked. Make this the final check, so I iterate multiple times to make sure it's working perfectly.
+
+---
+
+## Claude (activity), 29 Dec 2026, 00:30:46
+
+Routed to a thread.
+
+---
+
+## Claude, 29 Dec 2026, 00:30:47
+
+On it. I'll try to break the live page with every kind of input I can think of, along with the filters, "Show more", the arrows and shared links. I'll fix whatever fails and repeat the full check until a round finds nothing new, then tell you what I found.
+
+---
+
+## Claude, 29 Dec 2026, 00:50:09
+
+The final check is done. It found six problems, all now fixed on the [live page](https://company-search-jade.vercel.app), and the last full round found nothing new.
+
+**Fixed**
+- Typing "constructor" crashed the search.
+- In Safari, refreshing or sharing the link after very fast typing could lose your latest search.
+- One wrong digit in the last six of a company number found nothing.
+- Pasted text like "CIN: U16488…" or "M/s Manthan Logistics" found nothing.
+- A name plus a state, like "manthan kerala", found nothing. It now shows only Kerala.
+- Long company numbers were cut off on phones with very large text.
+
+I ran 129,074 misspelt searches, plus odd symbols, Hindi, emoji and very long text. I also took 2,880 random steps through the filters, "Show more", the arrows and shared links.
+
+**Known limits**
+- 284 misspelt searches still miss, nearly all with only 2 to 4 letters typed. Badly garbled names are found about 7 times in 10.
+- A right first word with a wrong second one, like "Manthan Industries", shows "Did you mean" suggestions instead of results.
+
+**Needs you**
+1. Try the page for a minute on your real phone and in your own Safari, which I can't test.
+2. Get FileSure's answer on the share link.
+3. Record your video. The limits above are useful for "what could go wrong".
+4. Tell me before you press Send, so I can add the latest messages to your chat files.
+
+---
+
+## User, 29 Dec 2026, 00:52:20
+
+So we are done with the technical part, right?
+
+---
+
+## Claude, 29 Dec 2026, 00:52:23
+
+Yes, the build is done: the page is live, the code is on GitHub, and the final check passed. The only thing left to test is a quick look on your real phone and in your Safari. If something looks off there, I'll fix it.
+
+What remains is the submission: FileSure's answer on the share link, your video, and my last update to the chat files just before you press Send. It's due Thursday 31 December, 11:59 pm.
+
+---
+
+## User, 29 Dec 2026, 00:54:28
+
+Hey, what do we need to ask from them? 
+Give me the proper mail with clear details or a description, whatever you need to know.
+
+---
+
+## Claude (email draft), 29 Dec 2026, 00:54:36
+
+Here's the email for FileSure's hiring team.
+
+> Subject: Company search project: share links for Claude Code chats
+>
+> Hi FileSure team,
+>
+> I'm working on the Company search project for the AI Builder Internship, and I have a question about the "Your AI chats" field before I submit.
+>
+> I built the project in Claude Code, not in a normal Claude.ai chat. The form asks for share links that open without signing in, but Claude Code only offers links that need a Claude sign-in, so I don't have a link like claude.ai/share/...
+>
+> I have exported my chats, unedited, as Markdown files in the ai-chats folder of my public repository:
+> https://github.com/AvnishR4j/company-search/tree/main/ai-chats
+>
+> The files include all my prompts and the AI's replies in full. They don't include the commands and code the AI ran in the background.
+>
+> Could you please confirm:
+> 1. Can I paste the link to this folder in the "Your AI chats" field?
+> 2. If not, what should I paste there instead?
+> 3. Are the exported messages enough, or do you also need the background commands?
+>
+> I'd like to submit before the deadline on Thursday, 31 December, so an early reply would really help.
+>
+> Thank you,
+> Avnish Raj
+
+---
+
+## Claude, 29 Dec 2026, 00:54:37
+
+We need to ask FileSure three things: whether the `ai-chats` folder link is fine for the share link field, what to paste if it isn't, and whether the exported messages are enough on their own.
+
+Please copy this into a **reply to their project email**, from the account that received it. The Gmail connected here is your Thapar one, where I couldn't find their email, so a message sent from there might not get matched to your application.
+
+---
+
+## User, 29 Dec 2026, 00:56:01
+
+Okay, whom to mail or where to ask ?
+
+---
+
+## Claude, 29 Dec 2026, 00:56:04
+
+Reply to the email FileSure sent you about the project. [Open it here](https://mail.google.com/mail/u/0/#inbox/FMfcgzQjhdgWjWCrZpXKTShKCnwFXwpm), press **Reply**, paste the message and send. Their form says: "Questions? Reply to the project email and our team will help."
+
+Replying fills in the right address for you. If it doesn't work, write to **careers@filesure.in**, the contact address on their careers page, from the same account you applied with.
+
+---
+
+## User, 29 Dec 2026, 01:12:31
+
+Okay, I’m moving on to the video now. Can you go back to the FileSure brief and tell me exactly what the video needs to include? Then give me a short checklist of what to show, in order, so someone seeing the project for the first time understands what it does, how the search works, and why I made the choices I did. Pick one real example from our chat where I spotted a problem and we fixed it. Keep it doable in about five minutes and give me talking points I can explain in my own words.
+
+---
+
+## Claude, 29 Dec 2026, 01:12:46
+
+**What FileSure wants in the video**
+- About 5 minutes, 10 at most, with your screen, face and voice
+- What you built, how the parts connect, your decisions, how you steered the AI, what it got wrong, and how you fixed it
+- No reading, and no AI-written script. A few points on paper are fine, so treat these as prompts and put them in your own words.
+
+**What to show, in order**
+
+**1. What it does (45 sec): live page**
+- Who it's for: people who only half remember a company's name
+- Search `everline foods` (an old name), then `manthan logistics` (five companies, same name)
+- Point out the dates and numbers that tell them apart, then use a filter
+
+**2. How a search works (75 sec): type `kaverya tradng`**
+- Path: company list → clean up the text → fix the spelling → rank → show results
+- Ranking: number, exact name, old name, part of a name, then corrected spelling
+- What could go wrong: too strict misses companies, too loose shows unrelated ones
+- How you'd check: known misspellings, and results compared with the CSV
+
+**3. Your choices (60 sec): scroll the page**
+- Results as you type, and an A–Z list on opening
+- Side filters, picked over "List and details" and "Simple list". Say why you liked it.
+- No server, since there are only 600 companies, and no ready-made search library. I suggested both and you agreed, so only claim reasons you believe.
+
+**4. How you steered the AI (45 sec): `ai-chats` folder**
+- Asked for a plan before any code, then set the look
+- Asked for layouts to compare before changing the design
+- Tested it yourself and kept sending back problems
+
+**5. What it got wrong (60 sec): search `glue`, then `bluu`**
+- You typed "glue" and Bluepeak didn't appear
+- Why: my tests only misspelt full names, so short, misspelt parts slipped through
+- You pushed for a check of every name, not just this one: 111,804 of 129,074 found before the wider fixes, 128,790 after
+- Still imperfect: some searches of 2 to 4 letters miss
+
+**6. Close (15 sec)**
+- One thing you learned or would improve next
+
+**Before recording:** do one practice run without notes, and close private tabs. Afterwards, check that the video link opens in a private window.
+
+Want to practise? I can ask you the questions they might ask, one at a time.
+
+---
+
+## User, 29 Dec 2026, 01:14:41
+
+yeah ill keep all the points in my own words
+
+---
+
+## Claude, 29 Dec 2026, 01:14:43
+
+Perfect, that's exactly what they want to hear. Good luck with the recording! Send me the video link when it's done, and I'll check that it opens without signing in and update your chat files before you submit.
+
+---
+
+## User, 29 Dec 2026, 18:43:11
+
+Hey, did I get an reply from them?
+
+---
+
+## Claude, 29 Dec 2026, 18:43:23
+
+No reply from FileSure yet. Your question reached [the project email thread](https://mail.google.com/mail/?authuser=avnish9569@gmail.com#all/thread-f:1885820455286713405) as sent, at about 1 am today, and I found no bounce. Do check your spam folder too.
+
+If there's still nothing by tomorrow morning, forward it to helpdesk@filesure.in, the address at the bottom of their email. The deadline is Thursday 31 December, 11:59 pm, so don't wait for them beyond that: submit with the `ai-chats` folder link.
+
+---
+
+## User, 29 Dec 2026, 18:46:55
+
+Hey, we are not getting the reply from them, so just find another helpdesk or an email that I can contact and ask the things.
+
+---
+
+## Claude, 29 Dec 2026, 18:46:59
+
+Use **helpdesk@filesure.in**, listed at the bottom of FileSure's project email. It also gives a phone number, **+91 8104946419**, so calling in office hours tomorrow is likely your quickest answer. I've drafted the email below; send it from avnish9569@gmail.com.
+
+---
+
+## Claude (email draft), 29 Dec 2026, 18:47:01
+
+Email to FileSure's helpdesk about the AI chats field.
+
+> To: helpdesk@filesure.in
+> Subject: AI Builder Internship: what to paste in the "Your AI chats" field (due 31 Dec)
+>
+> Hi FileSure team,
+>
+> I'm working on the Company search project for the AI Builder Internship, due Thursday, 31 December. I replied to the project email with this question and want to make sure it reaches the right person.
+>
+> I built the project in Claude Code, so I don't have public claude.ai/share links for my chats. I have exported them, unedited, as Markdown files here:
+> https://github.com/AvnishR4j/company-search/tree/main/ai-chats
+>
+> The files include my prompts and the AI's replies in full, but not the commands and code it ran in the background.
+>
+> 1. Can I paste this folder link in the "Your AI chats" field?
+> 2. If not, what should I paste instead?
+> 3. Are the exported messages enough?
+>
+> Thank you,
+> Avnish Raj
+
+---
+
+## User, 29 Dec 2026, 18:48:58
+
+Send draft 1 of the drafted-message card cmsg_01UF1EtdG7RsTaRsrGCFYEVR2Sqwnv9km4Kn8NJweq6agM (card as first posted).
+
+---
+
+## Claude, 29 Dec 2026, 18:49:07
+
+Sent to helpdesk@filesure.in from avnish9569@gmail.com. If you haven't heard back by late tomorrow morning, call them on +91 8104946419.
+
+---
+
+## User, 30 Dec 2026, 14:36:38
+
+Yeah actually, I think we were wrong about the thing: they need a link which they can access without signing, right? I think, as the file share, they want the full chats unedited and in the AI chat folder. Just cross-verify this thing.
+
+---
+
+## Claude (activity), 30 Dec 2026, 14:36:52
+
+Routed to a thread.
+
+---
+
+## Claude, 30 Dec 2026, 14:37:44
+
+You're mostly right: full, unedited chats in `ai-chats` are the key part, and links must open without sign-in. The field can't be empty, so paste your public GitHub `ai-chats` folder link. Add share links for any Claude.ai or ChatGPT chats you used.
+
+---
+
+## User, 30 Dec 2026, 14:38:38
+
+Okay, just make sure all the AI chats are up to date in that folder. But first, just confirm: are we done with the entire technical part and ready to proceed with the video part? Just cross-verify all the things and the proper functioning of the application which we made.
+
+---
+
+## Claude (activity), 30 Dec 2026, 14:38:46
+
+Routed to a thread.
+
+---
+
+## Claude, 30 Dec 2026, 14:40:03
+
+Yes, the technical part is done and you can record. The [live page](https://company-search-jade.vercel.app) and code passed a fresh check; the AI chats folder is being updated now. First try the page on your phone, which I couldn't test.
+
+---
+
+## Claude, 30 Dec 2026, 14:40:29
+
+Before the refreshed AI chats go on your public GitHub, I need your okay on what they include.
+
+---
+
+## Claude (activity), 30 Dec 2026, 14:40:29
+
+Decision in FileSure - Project: Publish the updated AI chats with your Gmail address in them? (Sent: Publish them as they are)

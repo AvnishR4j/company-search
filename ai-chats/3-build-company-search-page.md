@@ -618,3 +618,309 @@ Checking you're ready to submit
 ✓ Fix "Show 25 more" jumping to the top of the page  
 ✱ Update GitHub and the live page, and check they match again  
 ✱ Bring the AI chats up to date
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:28:15
+
+Checking you're ready to submit  
+  
+✓ Check the page and code against every requirement in the brief  
+✓ Test empty, wrong and very long searches on the live page  
+✓ Fix "Show 25 more" jumping to the top of the page  
+✓ Update GitHub and the live page, and check they match  
+✓ Bring the AI chats up to date
+
+---
+
+## Claude, 28 Dec 2026, 23:28:19
+
+**You're not ready to submit yet.** The page and code meet the brief, but the form still needs a share link and your video.
+
+**"Show 25 more" is fixed** on the [live page](https://company-search-jade.vercel.app). The next companies now appear below and you stay where you were. I got the same jump in a test browser that uses Safari's engine, and it's gone there after the fix. Please refresh and try it once in your Safari.
+
+| FileSure asks for | Status |
+|---|---|
+| Find by name, old name or number, even misspelt | Works |
+| Tell similar companies apart | Works |
+| Filter by state and status | Works |
+| Say when nothing matches and what to try | Works |
+| Handle empty, wrong and very long searches | Works |
+| Phone and laptop | Works at both sizes in a test browser, not tried on a real phone |
+| Public code that matches the live page | Yes, and all 20 tests pass |
+| AI chats in `ai-chats` | Up to date to 11:27 pm IST tonight, with nothing newly private |
+| Share link | **Not settled** |
+| Video | **Yours to record** |
+
+**What you need to do**
+1. Reply to FileSure's project email and ask what to paste as the share link. The form won't go through without one.
+2. Open the page on your phone.
+3. Record the video.
+4. Tell me just before you press Send, and I'll add the last messages to the chats.
+
+The deadline is Thursday 31 December, 11:59 pm IST.
+
+---
+
+## Note from Claude in the project chat, 28 Dec 2026, 23:29:50
+
+User's message from the project chat, passed on:
+
+> Like the GPT or something, when we scroll up, we see a downward arrow, by clicking on which we can directly jump to the bottom of the page. Or even if we are at the bottom, we can jump directly to the top. I need you to introduce this feature too into this to make it more user-friendly.
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:30:00
+
+Adding jump to top and bottom arrows  
+  
+✱ Add the arrow buttons to the page  
+○ Check them on phone and laptop sizes, and in Safari's engine  
+○ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:32:01
+
+Adding jump to top and bottom arrows  
+  
+✓ Add the arrow buttons to the page  
+✓ Check them on phone and laptop sizes, and in Safari's engine  
+✱ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 28 Dec 2026, 23:32:23
+
+Adding jump to top and bottom arrows  
+  
+✓ Add the arrow buttons to the page  
+✓ Check them on phone and laptop sizes, and in Safari's engine  
+✓ Update GitHub and the live page
+
+---
+
+## Claude, 28 Dec 2026, 23:32:25
+
+The jump arrows are on the [live page](https://company-search-jade.vercel.app), in the bottom right corner. Refresh to see them.
+
+- **At the top:** a down arrow takes you straight to the bottom.
+- **At the bottom:** an up arrow takes you straight back to the top.
+- **In between:** both arrows show, so you can go either way.
+
+They disappear when the results are short enough to fit on one screen. "Bottom" means the end of the companies loaded so far, where the "Show 25 more" button is.
+
+The arrows and "Show 25 more" worked together in a test browser at phone and laptop sizes, and in one that uses Safari's engine. On a phone the arrows sit side by side so they cover less of the list.
+
+The code is on GitHub too. I'll add today's newer messages to your AI chats just before you submit.
+
+---
+
+## Note from Claude in the project chat, 29 Dec 2026, 00:30:46
+
+I read this as: actively try to break the live page, fix what fails, and repeat the whole check until a full round finds nothing new. The two bugs the user found by hand came from using the page (short misspelt searches and the "Show more" jump), so real interaction matters as much as search input: filters combined with searches, "Show more" and the jump arrows after a search or filter change, clearing, back/refresh and shared ?q= links, and pasted or non-English text. Please report what was tried, what was broken and fixed, and anything that still falls short.
+
+User's message from the project chat, passed on:
+
+> Okay, now just test this application or the product with all the possible fields or the inputs which may result in the wrong output or which may violate the requirements which have been asked. Make this the final check, so I iterate multiple times to make sure it's working perfectly.
+
+---
+
+## Claude (checklist), 29 Dec 2026, 00:30:55
+
+Final check: trying to break the page  
+  
+✱ Try every kind of search: names, old names, numbers, odd and pasted text  
+○ Use the page at random like a visitor: search, filters, show more, arrows, clear, back, refresh  
+○ Fix whatever fails  
+○ Repeat the whole check until a full round finds nothing new  
+○ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 29 Dec 2026, 00:36:29
+
+Final check: trying to break the page  
+  
+✓ Try every kind of search: names, old names, numbers, odd and pasted text  
+✱ Fix what failed: "CIN" and "M/s" in front, a wrong digit in the last six, name plus state, odd pasted text  
+○ Use the page at random like a visitor: search, filters, show more, arrows, clear, back, refresh  
+○ Repeat the whole check until a full round finds nothing new  
+○ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 29 Dec 2026, 00:40:17
+
+Final check: trying to break the page  
+  
+✓ Try every kind of search: names, old names, numbers, odd and pasted text  
+✓ Fix what failed: "CIN" and "M/s" in front, a wrong digit in the last six, name plus state, odd pasted text, and the word "constructor", which stopped the search  
+✱ Use the page at random like a visitor: search, filters, show more, arrows, clear, back, refresh  
+○ Repeat the whole check until a full round finds nothing new  
+○ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 29 Dec 2026, 00:44:03
+
+Final check: trying to break the page  
+  
+✓ Try every kind of search: names, old names, numbers, odd and pasted text  
+✓ Fix what failed: "CIN" and "M/s" in front, a wrong digit in the last six, name plus state, odd pasted text, and the word "constructor", which stopped the search  
+✓ Use the page at random like a visitor: 1,080 actions on six screen sizes, no problems  
+✱ Repeat the whole check with new random cases, including the engine Safari uses  
+○ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 29 Dec 2026, 00:49:06
+
+Final check: trying to break the page  
+  
+✓ Try every kind of search: names, old names, numbers, odd and pasted text  
+✓ Fix what failed, including the word "constructor", which stopped the search, and Safari losing the latest search from the link after fast typing  
+✓ Use the page at random like a visitor: 2,880 actions on six screen sizes  
+✓ Repeat the whole check, in Chrome's and Safari's engines: the last full round found nothing new  
+✱ Update GitHub and the live page
+
+---
+
+## Claude (checklist), 29 Dec 2026, 00:49:56
+
+Final check: trying to break the page  
+  
+✓ Try every kind of search: names, old names, numbers, odd and pasted text  
+✓ Fix what failed, including the word "constructor", which stopped the search, and Safari losing the latest search from the link after fast typing  
+✓ Use the page at random like a visitor: 2,880 steps on six screen sizes  
+✓ Repeat the whole check, in Chrome's and Safari's engines: the last full round found nothing new  
+✓ Update GitHub and the live page
+
+---
+
+## Claude, 29 Dec 2026, 00:50:02
+
+The final check is done. I found and fixed six problems, then repeated the whole check, and the last full round found nothing new. The fixes are on the [live page](https://company-search-jade.vercel.app) and on GitHub.
+
+**What I fixed**
+- Typing "constructor" crashed the search.
+- In Safari, after very fast typing, refreshing or sharing the link could lose your latest search.
+- One wrong digit in the last six of a company number found nothing. It now shows the closest number.
+- "CIN: U16488…" and "M/s Manthan Logistics" found nothing, and neither did some pasted text with accents or hidden characters.
+- A name with a state, like "manthan kerala", found nothing. It now shows only Kerala, even if you misspell the state.
+- On phones with very large text, long company numbers were cut off.
+
+**What I tried**
+- **Searches:** I ran 129,074 misspelt searches, plus thousands with odd symbols, Hindi, emoji, code and very long text.
+- **Using the page:** I ran 2,880 random steps on six screen sizes, checking the results against the CSV after each one. They mixed searching, filters, Show more, the arrows, clearing, back, refresh and shared links.
+- **Safari:** I ran a shorter set of the same checks in the engine Safari uses.
+
+**What still falls short**
+- 284 of the misspelt searches still miss, nearly all with only 2 to 4 letters typed.
+- With about three mistakes in every word, it finds roughly 7 in 10.
+- A right first word with a wrong second one, like "Manthan Industries", shows "Did you mean" suggestions instead of results.
+- I couldn't test on a real phone or your own Safari, so please try both for a minute before you submit.
+
+Your AI chats on GitHub stop at 11:27 pm on 28 Dec. Tell me when you're about to submit and I'll add the rest.
+
+---
+
+## User, 29 Dec 2026, 01:27:38
+
+hey are u downloading something?
+
+*Attached: image.png*
+
+---
+
+## Claude, 29 Dec 2026, 01:27:43
+
+No, that isn't me. All my work in this thread ran on a separate cloud computer, and I haven't opened or downloaded anything on your Mac.
+
+The file is "avnish-raj-work-brief.pdf", and it isn't part of this project. My guess is that it came from the "Avnish Raj…" tab you have open, perhaps from a résumé or download button there.
+
+If you want the file, click **Don't Quit** and let it finish. If you don't, **Quit** only cancels that download, and your company search page and GitHub code won't be affected. To see where it came from, click the download arrow at the top right of Safari.
+
+---
+
+## Note from Claude in the project chat, 30 Dec 2026, 14:38:46
+
+Do the check first and report it: the live page works, the deployed code matches public main, tests pass, the repo is public and has what the brief (/mnt/project-files/brief/brief.md) asks, and say plainly whether anything technical is left before the video. Then refresh ai-chats/ with all chats to date, including today's messages; the earlier okay was for those three chats, so check anything newly private with the user before pushing it.
+
+User's message from the project chat, passed on:
+
+> Okay, just make sure all the AI chats are up to date in that folder. But first, just confirm: are we done with the entire technical part and ready to proceed with the video part? Just cross-verify all the things and the proper functioning of the application which we made.
+
+---
+
+## Claude (checklist), 30 Dec 2026, 14:38:49
+
+Last check before the video  
+  
+✱ Check the live page, the public code, the tests and the brief  
+○ Tell you whether anything technical is left  
+○ Bring the AI chats up to date  
+○ Look for new private details in the chats, then publish them
+
+---
+
+## Claude, 30 Dec 2026, 14:39:58
+
+Yes, the technical part is done and you can go ahead with the video. I rechecked everything just now and found nothing to fix.
+
+| Check | Result |
+|---|---|
+| [Live page](https://company-search-jade.vercel.app) | Working, and it matches the code on GitHub |
+| Searches on the live page | Misspelt name, old name, companies with the same name, and state plus status filters all work |
+| Using it like a visitor | 480 random steps on six screen sizes, plus a run in the engine Safari uses, with no problems |
+| [GitHub repo](https://github.com/AvnishR4j/company-search) | Public. A fresh copy installs, builds and passes all 25 tests |
+| Company list | Identical to the one FileSure gave you |
+| AI chats folder | Missing everything after 11:27 pm on 28 Dec. I'm updating it now |
+
+I still can't test on a real phone. Before you record, open the page on yours, search `glue`, use a filter and tap "Show more".
+
+---
+
+## Claude (checklist), 30 Dec 2026, 14:39:59
+
+Last check before the video  
+  
+✓ Check the live page, the public code, the tests and the brief  
+✓ Tell you whether anything technical is left: nothing is  
+✱ Bring the AI chats up to date  
+○ Look for new private details in the chats, then publish them
+
+---
+
+## Claude (question with choices), 30 Dec 2026, 14:40:27
+
+Publish the updated AI chats with your Gmail address in them?
+
+- **Publish them as they are**: The chats go on public GitHub, unedited. New private details: your Gmail address, your full name, Gmail links, FileSure's phone number. *(recommended)*
+- **Don't publish yet**: GitHub keeps the chats up to 11:27 pm on 28 Dec, so the newer messages are missing until you decide.
+
+FileSure wants every chat complete and unedited, so I can't blank these out. They already have your email address.
+
+---
+
+## Claude (checklist), 30 Dec 2026, 14:40:29
+
+Last check before the video  
+  
+✓ Check the live page, the public code, the tests and the brief  
+✓ Tell you whether anything technical is left: nothing is  
+✓ Bring the AI chats up to date, with the older text unchanged  
+✓ Look for new private details in the chats  
+○ Publish the chats on GitHub
+
+---
+
+## Claude, 30 Dec 2026, 14:40:30
+
+The updated chats are ready but not on GitHub yet, because they now include your Gmail address. Once you choose on the card above, I'll finish this. You can start on the video meanwhile.
+
+---
+
+## User (chose an option), 30 Dec 2026, 14:48:32
+
+Publish them as they are
