@@ -1082,3 +1082,157 @@ Routed to a thread.
 ## Claude, 30 Dec 2026, 19:42:18
 
 I'm updating the chats on GitHub now. Meanwhile, upload your video and send me the link.
+
+---
+
+## Claude, 30 Dec 2026, 19:43:08
+
+The [ai-chats folder](https://github.com/AvnishR4j/company-search/tree/main/ai-chats) is updated, with your messages in full. Now upload the trimmed video and send me the link.
+
+---
+
+## User, 30 Dec 2026, 19:43:59
+
+Okay, now we are ready with all the things signed and are ready to submit.
+
+---
+
+## Claude, 30 Dec 2026, 19:44:03
+
+Before you press Send, paste me the video link so it can be checked without sign-in. You only get one submission. Here's what goes in the [form](https://careers.filesure.in/project/send):
+
+- **Live page:** https://company-search-jade.vercel.app
+- **GitHub repository:** https://github.com/AvnishR4j/company-search
+- **Your AI chats:** https://github.com/AvnishR4j/company-search/tree/main/ai-chats
+- **Video:** your YouTube (unlisted), Loom or Drive link
+- **Note (optional):** Built with Claude Code. The ai-chats files were exported by a script; message text is unedited.
+
+Then tick the two confirmation boxes and send.
+
+---
+
+## User, 30 Dec 2026, 19:44:28
+
+Yeah, I think the Drive link will be the best option, right? Other YouTube ?
+
+---
+
+## Claude, 30 Dec 2026, 19:44:30
+
+Both are accepted, but I'd pick YouTube set to **Unlisted**, because it plays in any browser without sign-in once processed. If you prefer Drive, set sharing to "Anyone with the link" as Viewer. Either way, test the link in a private window.
+
+---
+
+## User, 30 Dec 2026, 19:45:28
+
+https://www.youtube.com/@avnishraj9059 
+
+Yeah, okay, just upload this video on the YouTube channel.
+
+---
+
+## Claude (activity), 30 Dec 2026, 19:45:35
+
+Routed to a thread.
+
+---
+
+## Claude, 30 Dec 2026, 19:45:35
+
+I'll try uploading it as Unlisted from your Mac. If a step needs your hand, I'll tell you exactly which one.
+
+---
+
+## User, 30 Dec 2026, 19:45:48
+
+Yes, can I make it public instead of unlisted?
+
+---
+
+## Claude (activity), 30 Dec 2026, 19:45:51
+
+Routed to a thread.
+
+---
+
+## Claude, 30 Dec 2026, 19:45:52
+
+Yes, Public works too since it opens without sign-in, so I'll set it to Public. It does mean anyone can find your face and voice, and you can switch it to Unlisted later without changing the link.
+
+---
+
+## Claude, 30 Dec 2026, 19:46:18
+
+You'll need to upload this one yourself, because the 639 MB file is too big for me to attach. It's selected in Finder on your Mac.
+
+1. Open [youtube.com/upload](https://www.youtube.com/upload) on your channel and drag in the "(trimmed)" file.
+2. Change the title, for example to "FileSure project walkthrough".
+3. Choose "not made for kids", then at Visibility pick **Public** and publish.
+
+Keep the tab open until it finishes, then paste the link here.
+
+---
+
+## User, 30 Dec 2026, 19:47:18
+
+I need you to give me all the proper details I need to fill there and also generate a proper thumbnail for this one.
+
+---
+
+## Claude (activity), 30 Dec 2026, 19:47:22
+
+Routed to a thread.
+
+---
+
+## Claude, 30 Dec 2026, 19:47:24
+
+**Title**
+Company Search: FileSure AI Builder Internship project | Avnish Raj
+
+**Description**
+A walkthrough of my company search page over 600 made-up companies: how it works, the decisions I made and how I used AI to build it.
+
+Live page: https://company-search-jade.vercel.app
+Code: https://github.com/AvnishR4j/company-search
+
+**Settings**
+- Audience: not made for kids
+- Visibility: Public
+- Category: Science & Technology
+- Tags: company search, TypeScript, Vite, AI project
+- Playlist, cards and end screen: skip
+
+The thumbnail is being made now. YouTube only lets you add a custom one if your channel is phone-verified; if it won't, skip it.
+
+---
+
+## Claude, 30 Dec 2026, 19:48:32
+
+Your thumbnail is on your Desktop as "Company Search thumbnail.png". Add it under Thumbnail on the upload's Details step, then paste me the video link once it's published.
+
+---
+
+## User, 30 Dec 2026, 21:06:40
+
+https://youtu.be/8fcvKWbmPg0?si=qFkZ35f0QFtXTYEd
+
+Yeah, this is your YouTube link. I just need you to verify: are we ready to publish it or submit it?
+
+---
+
+## Claude (activity), 30 Dec 2026, 21:06:52
+
+Routed to a thread.
+
+---
+
+## Claude (activity), 30 Dec 2026, 21:06:54
+
+Routed to a thread.
+
+---
+
+## Claude, 30 Dec 2026, 21:06:54
+
+Got the link. Hold off pressing Send for now while I have the video and links checked signed out and the AI chats updated one last time.

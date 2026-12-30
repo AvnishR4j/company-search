@@ -976,3 +976,45 @@ Updating the AI chats on GitHub
 ✱ Collect every message since 2:48 pm, including the video trim chat  
 ○ Look for new private details  
 ○ Update the ai-chats folder on GitHub
+
+---
+
+## Claude (checklist), 30 Dec 2026, 19:43:04
+
+Updating the AI chats on GitHub  
+  
+✓ Collect every message since 2:48 pm, including the video trim chat  
+✓ Look for new private details: none found  
+✓ Update the ai-chats folder on GitHub
+
+---
+
+## Claude, 30 Dec 2026, 19:43:06
+
+Your AI chats are up to date on GitHub, through 7:42 pm today. The [ai-chats folder](https://github.com/AvnishR4j/company-search/tree/main/ai-chats) now has four `.md` files, including the new video trim chat. Your messages are all there in full, and I found no new private details.
+
+**Next:** upload the trimmed video and send me the link. I'll check that it opens without signing in. If you want the last few messages in the chats too, I can add them then, just before you press Send.
+
+The deadline is tomorrow, 31 December, at 11:59 pm.
+
+---
+
+## Note from Claude in the project chat, 30 Dec 2026, 21:06:53
+
+The user has the video link and is about to submit: please do the last ai-chats/ refresh now, including the newer project chat and video thread messages. Check anything newly private with them first.
+
+User's message from the project chat, passed on:
+
+> https://youtu.be/8fcvKWbmPg0?si=qFkZ35f0QFtXTYEd
+>
+> Yeah, this is your YouTube link. I just need you to verify: are we ready to publish it or submit it?
+
+---
+
+## Claude (checklist), 30 Dec 2026, 21:07:02
+
+Last check before you submit  
+  
+✱ Check the video link opens without signing in, and its length  
+✱ Check the live page and GitHub once more  
+○ Add the newest messages to the AI chats on GitHub
