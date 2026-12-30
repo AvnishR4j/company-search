@@ -880,3 +880,205 @@ Before the refreshed AI chats go on your public GitHub, I need your okay on what
 ## Claude (activity), 30 Dec 2026, 14:40:29
 
 Decision in FileSure - Project: Publish the updated AI chats with your Gmail address in them? (Sent: Publish them as they are)
+
+---
+
+## Claude, 30 Dec 2026, 14:49:01
+
+Your AI chats are up to date on GitHub. Paste [this folder link](https://github.com/AvnishR4j/company-search/tree/main/ai-chats) into the form, and send me the video link before you press Send.
+
+---
+
+## User, 30 Dec 2026, 14:50:36
+
+Just tell me what the requirements are that we need to follow for making the video, to make it most effective, and all the things that are being asked in the video must be very clear to them.
+
+---
+
+## Claude, 30 Dec 2026, 14:50:42
+
+**FileSure's rules**
+- About 5 minutes, 10 at most.
+- Show your screen and face, with your voice.
+- Upload to YouTube (unlisted), Loom or Google Drive, and make sure it opens without sign-in.
+- Don't read a script or use an AI-written one. A few points on paper are fine.
+
+**What to cover, with a suggested time**
+1. **What you built** (1 min): show the live page. Try a misspelt name, an old name, two companies with the same name, the filters and a search with no match.
+2. **How it connects** (1½ min): follow one search, such as `glue`, from the box to the results in your code. Say what could go wrong and how you check it.
+3. **Decisions** (1 min): what you chose and rejected. For example, you picked side filters over two other layouts, and it runs in the browser with no server.
+4. **How you steered the AI** (¾ min): what you asked for, and where you pushed back.
+5. **What it got wrong** (¾ min): you found that `glue` didn't find Bluepeak. Show how it was fixed and tested.
+
+**To make it land**
+- Say each heading aloud as you reach it, so they can tick it off.
+- Use your own words, and only explain code you understand. If shortlisted, you'll change the page live on a call.
+- Do a 30-second test for sound and camera, and zoom the screen so text is readable.
+
+I can walk you through how a search works in the code before you record.
+
+---
+
+## User, 30 Dec 2026, 15:03:05
+
+Hey, give me the deployed link for our product.
+
+---
+
+## Claude, 30 Dec 2026, 15:03:07
+
+Here's your live page: https://company-search-jade.vercel.app
+
+---
+
+## User, 30 Dec 2026, 18:02:50
+
+Use each chat’s Share button and paste that link, one on each line, up to 10. The address in your browser bar is private. Also save each chat as a Markdown file (.md) in a folder named ai-chats in your repository, with a chat-export browser extension.
+
+Hey, they have mentioned this thing. Did you use the Chat Export Browser extension for this work to push the .md file into the repo?
+
+---
+
+## Claude, 30 Dec 2026, 18:03:00
+
+No, I didn't use a browser extension. A script that Claude wrote copied the saved messages into the `.md` files. The message text is unedited, with headings and times added, but not the behind-the-scenes tool output.
+
+That should be acceptable: their [project page](https://careers.filesure.in/project) asks Claude Code users to export the chat history into `ai-chats`, and the extension and Share links are for chats like Claude.ai or ChatGPT. Whether they'll accept a script export is my reading, not something they've confirmed.
+
+To be open about it, you could put this in the form's optional note: "Built with Claude Code. The ai-chats files were exported by a script; message text is unedited."
+
+---
+
+## User, 30 Dec 2026, 18:04:42
+
+Is it possible to use that given browser extension to send the chats or the conversation between us? Any phase, then please do so. We need to stick to their requirements and the methods they ask for.
+
+---
+
+## Claude, 30 Dec 2026, 18:04:58
+
+It looks possible, but I haven't tested it, and installing and clicking the extension has to be you. [This one's page](https://chat-downloader.com/claude-code-export/) says it can export Claude Code web chats; FileSure doesn't name a particular extension.
+
+1. In Chrome, install it and open [this project](https://claude.ai/code/project/chan_01UF1EtdG7RsTaRsrGCFYEVR).
+2. Export each of the three chats as Markdown: the project chat, "Get FileSure project brief" and "Build company search page".
+3. Attach the three files here.
+
+I'll then check that your messages all appear in full and have them added to `ai-chats`. If an export comes out cut off or empty, we keep the current files, which already hold the full message text. Do this after your video, so the chats are as complete as possible.
+
+---
+
+## User, 30 Dec 2026, 18:11:06
+
+Hey, I got these files. Can you just go through them and make sure: are these the ones which we are required to publish or put on GitHub?
+
+*Attached: _thumb.img.download*
+*Attached: _thumb1.img.download*
+*Attached: c6a992d55-E5p6hAgJ.css*
+*Attached: c122c052f-B76KjS-1.css*
+*Attached: c4385dfb5-B_XmcQtg.css*
+*Attached: cf1a02a1a-5nBx5OBa.css*
+*Attached: s-122.js*
+*Attached: saved_resource.html*
+*Attached: shared-960-CGtuArFg.js*
+*Attached: shared-styles-DoPSC56b.css*
+*Attached: shell-rules-8f47cea5.css*
+
+---
+
+## Claude, 30 Dec 2026, 18:11:14
+
+No, don't publish any of these. They're the styling, scripts and preview pictures of a web page, which you typically get from the browser's "Save Page As". None of them is a chat export, and no `.md` file is among them.
+
+What FileSure asks for is one Markdown (`.md`) file per chat, made by the export extension's export button rather than the browser's save. Attach those three here and I'll check them.
+
+The three `.md` files already in [`ai-chats`](https://github.com/AvnishR4j/company-search/tree/main/ai-chats) stay in place until then.
+
+---
+
+## User, 30 Dec 2026, 18:11:38
+
+Oh, sorry, I didn't see that. Yeah, actually, they are the styling and the scripts and all, not the .md file. That was my mistake, sorry.
+
+---
+
+## Claude, 30 Dec 2026, 18:11:39
+
+No problem, nothing was published. Send the `.md` files whenever you have them.
+
+---
+
+## User, 30 Dec 2026, 18:23:54
+
+Okay, now we are going to work on the video part, okay?
+
+---
+
+## Claude, 30 Dec 2026, 18:23:58
+
+Yes, let's do it. I suggest we start with how one search, `glue`, travels through your code, because that's the hardest part to explain. After that you can practise aloud here in your own words and I'll point out gaps. Shall we start there?
+
+---
+
+## User, 30 Dec 2026, 19:33:14
+
+Hey, I got my video recording on the desktop. There's some extra portion at the end, a few seconds, so I just need you to crop it out. I don't need any editing. I just need you to crop it out properly.
+
+---
+
+## Claude, 30 Dec 2026, 19:33:25
+
+I'm starting on trimming the end of your recording; please allow access on your Mac if it asks.
+
+---
+
+## Claude (activity), 30 Dec 2026, 19:33:25
+
+Claude asked to work in a folder on your device. Open this project in the Claude desktop app on that device to choose a folder, then allow or decline it.
+
+---
+
+## Claude (activity), 30 Dec 2026, 19:35:22
+
+You allowed Claude to work on your computer.
+
+---
+
+## Claude (activity), 30 Dec 2026, 19:35:23
+
+Created a thread.
+
+---
+
+## Claude, 30 Dec 2026, 19:36:55
+
+Your trimmed video is on your Desktop, ending in "(trimmed)", and runs 7:47. Check the ending, then upload it and send me the link so it can be checked.
+
+---
+
+## User, 30 Dec 2026, 19:41:59
+
+Yeah, perfect. That's perfect. Now, do we need to update the .md file to GitHub as being asked?
+
+---
+
+## Claude, 30 Dec 2026, 19:42:03
+
+Yes, once more, because the chats on GitHub stop at 2:48 pm today. Do it last: upload your video and send me the link, and I'll have it checked and the chats updated, including this evening's video trim. Then press Send. If you want the extension exports used, attach those `.md` files with the link.
+
+---
+
+## User, 30 Dec 2026, 19:42:14
+
+ok go ahead
+
+---
+
+## Claude (activity), 30 Dec 2026, 19:42:18
+
+Routed to a thread.
+
+---
+
+## Claude, 30 Dec 2026, 19:42:18
+
+I'm updating the chats on GitHub now. Meanwhile, upload your video and send me the link.

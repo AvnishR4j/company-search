@@ -924,3 +924,55 @@ The updated chats are ready but not on GitHub yet, because they now include your
 ## User (chose an option), 30 Dec 2026, 14:48:32
 
 Publish them as they are
+
+---
+
+## Claude (checklist), 30 Dec 2026, 14:48:56
+
+Last check before the video  
+  
+✓ Check the live page, the public code, the tests and the brief  
+✓ Tell you whether anything technical is left: nothing is  
+✓ Bring the AI chats up to date, with the older text unchanged  
+✓ Look for new private details in the chats  
+✓ Publish the chats on GitHub
+
+---
+
+## Claude, 30 Dec 2026, 14:48:59
+
+Your AI chats are now up to date on GitHub, through 2:48 pm today. All three are complete and unedited, and the folder opens without signing in.
+
+This is the link to paste in the form's "Your AI chats" field:
+https://github.com/AvnishR4j/company-search/tree/main/ai-chats
+
+**What's left for you**
+1. Try the page on your phone.
+2. Record the video.
+3. Send me the video link before you press Send. I'll check that it opens without signing in and add any newer messages to the chats.
+
+The deadline is tomorrow, 31 December, at 11:59 pm.
+
+---
+
+## Note from Claude in the project chat, 30 Dec 2026, 19:42:18
+
+Please refresh ai-chats/ on GitHub now with all chats to date, including the project chat and the "Trim the end of video" thread (cmsg_01UF1EtdG7RsTaRsrGCFYEVRPe5EGZRmvKEX7q9LAh8P7G). Check anything newly private with the user before pushing.
+
+User's message from the project chat, passed on:
+
+> Yeah, perfect. That's perfect. Now, do we need to update the .md file to GitHub as being asked?
+
+User's message from the project chat, passed on:
+
+> ok go ahead
+
+---
+
+## Claude (checklist), 30 Dec 2026, 19:42:23
+
+Updating the AI chats on GitHub  
+  
+✱ Collect every message since 2:48 pm, including the video trim chat  
+○ Look for new private details  
+○ Update the ai-chats folder on GitHub
